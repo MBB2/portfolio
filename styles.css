@@ -411,6 +411,8 @@ body {
     object-fit: cover;
     z-index: 2;
     border: 3px solid transparent;
+    opacity: 1; /* Ensure hero image is always visible */
+    display: block;
 }
 
 .hero-image-glow {
@@ -663,9 +665,11 @@ section {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease, filter 0.3s ease;
+    transition: transform 0.5s ease, filter 0.3s ease, opacity 0.3s ease;
     filter: brightness(0.95) contrast(1.05);
     border: none;
+    opacity: 1; /* Ensure images are visible by default */
+    background-color: var(--bg-darker); /* Fallback background */
 }
 
 .project-card:hover .project-image img {
@@ -1509,6 +1513,9 @@ section {
     height: 250px;
     object-fit: cover;
     display: block;
+    opacity: 1; /* Ensure images are visible */
+    background-color: rgba(0, 0, 0, 0.3); /* Fallback background */
+    transition: opacity 0.3s ease;
 }
 
 .gallery-item-overlay {

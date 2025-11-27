@@ -165,6 +165,19 @@ function typeWriter(element, text, speed = 100) {
     type();
 }
 
+// Preload critical images
+function preloadImage(src) {
+    const img = new Image();
+    img.src = src;
+    return img;
+}
+
+// Preload hero image immediately
+const heroImage = document.querySelector('.hero-photo');
+if (heroImage && heroImage.src) {
+    preloadImage(heroImage.src);
+}
+
 // Initialize animations on page load
 window.addEventListener('load', () => {
     // Add fade-in animation to hero section
@@ -178,6 +191,13 @@ window.addEventListener('load', () => {
             heroContent.style.transform = 'translateY(0)';
         }, 100);
     }
+    
+    // Ensure all images are visible after page load
+    document.querySelectorAll('img').forEach(img => {
+        if (img.complete) {
+            img.style.opacity = '1';
+        }
+    });
 });
 
 // Add hover effect to skill tags
@@ -269,10 +289,29 @@ document.querySelectorAll('.view-gallery').forEach(button => {
             project.images.forEach((image, index) => {
                 const galleryItem = document.createElement('div');
                 galleryItem.className = 'gallery-item';
-                galleryItem.innerHTML = `
-                    <img src="${image.src}" alt="${image.alt}" loading="lazy">
-                    <div class="gallery-item-overlay">${image.alt}</div>
-                `;
+                
+                const img = document.createElement('img');
+                img.src = image.src;
+                img.alt = image.alt;
+                img.loading = 'lazy';
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.3s ease';
+                
+                img.onload = () => {
+                    img.style.opacity = '1';
+                };
+                
+                img.onerror = () => {
+                    console.warn('Gallery image failed to load:', image.src);
+                    img.style.opacity = '1'; // Show broken image icon
+                };
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-item-overlay';
+                overlay.textContent = image.alt;
+                
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(overlay);
                 
                 galleryItem.addEventListener('click', () => {
                     openLightbox(project.images, index);
@@ -323,8 +362,24 @@ function openLightbox(images, index = 0) {
 
 function updateLightbox() {
     if (currentImages.length > 0) {
-        lightboxImage.src = currentImages[currentIndex].src;
-        lightboxImage.alt = currentImages[currentIndex].alt;
+        // Show loading state
+        lightboxImage.style.opacity = '0';
+        
+        // Preload image before setting src
+        const img = new Image();
+        img.onload = () => {
+            lightboxImage.src = currentImages[currentIndex].src;
+            lightboxImage.alt = currentImages[currentIndex].alt;
+            lightboxImage.style.opacity = '1';
+            lightboxImage.style.transition = 'opacity 0.3s ease';
+        };
+        img.onerror = () => {
+            console.warn('Lightbox image failed to load:', currentImages[currentIndex].src);
+            lightboxImage.src = currentImages[currentIndex].src; // Still try to show it
+            lightboxImage.style.opacity = '1';
+        };
+        img.src = currentImages[currentIndex].src;
+        
         lightboxTitle.textContent = currentImages[currentIndex].alt;
         lightboxCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
         
@@ -377,23 +432,50 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// Smooth image loading
+// Smooth image loading with better error handling
 const images = document.querySelectorAll('img[loading="lazy"]');
 const imageObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const img = entry.target;
-            img.style.opacity = '0';
-            img.style.transition = 'opacity 0.3s ease';
             
-            img.onload = () => {
+            // Check if image is already loaded
+            if (img.complete && img.naturalHeight !== 0) {
                 img.style.opacity = '1';
-            };
+                img.style.transition = 'opacity 0.3s ease';
+            } else {
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.3s ease';
+                
+                // Handle successful load
+                img.onload = () => {
+                    img.style.opacity = '1';
+                };
+                
+                // Handle load errors - show image anyway after a delay
+                img.onerror = () => {
+                    console.warn('Image failed to load:', img.src);
+                    img.style.opacity = '1'; // Show broken image icon
+                };
+                
+                // Fallback: show image after 2 seconds even if onload doesn't fire
+                setTimeout(() => {
+                    if (img.style.opacity === '0') {
+                        img.style.opacity = '1';
+                    }
+                }, 2000);
+            }
             
             observer.unobserve(img);
         }
     });
+}, {
+    rootMargin: '50px' // Start loading images 50px before they enter viewport
 });
 
-images.forEach(img => imageObserver.observe(img));
+images.forEach(img => {
+    // Set initial opacity for better UX
+    img.style.opacity = '0';
+    imageObserver.observe(img);
+});
 
