@@ -266,6 +266,38 @@ const projectGalleries = {
             { src: 'images/SiteDinscriptionNovaLifeRP/Whitelistapplication.png', alt: 'Whitelist Application' },
             { src: 'images/SiteDinscriptionNovaLifeRP/Cardealer.png', alt: 'Car Dealer' }
         ]
+    },
+    'kessthe': {
+        title: 'Kessthe.com',
+        images: [
+            { src: 'images/Kessthe/KesstheHome.png', alt: 'Kessthe Home Page' },
+            { src: 'images/Kessthe/AkhbarKessthe.png', alt: 'Kessthe News Page' },
+            { src: 'images/Kessthe/SpecificKesstheAkhbar.png', alt: 'Kessthe Article View' },
+            { src: 'images/Kessthe/AdminPannel.png', alt: 'Kessthe Admin Panel' }
+        ]
+    },
+    'student-lge': {
+        title: 'Student LGE Platform',
+        images: [
+            { src: 'images/StudentLge/LoginStudentLge.png', alt: 'Login Screen' },
+            { src: 'images/StudentLge/StudentHome.png', alt: 'Student Home' },
+            { src: 'images/StudentLge/StudentGrade.png', alt: 'Student Grades' },
+            { src: 'images/StudentLge/StudentSchedule.png', alt: 'Student Schedule' },
+            { src: 'images/StudentLge/PrivateChat.png', alt: 'Private Chat' },
+            { src: 'images/StudentLge/GroupChatandSchoolCommunication.png', alt: 'Group Chat & Communication' },
+            { src: 'images/StudentLge/PaymentsAdmin.png', alt: 'Payment Management' },
+            { src: 'images/StudentLge/AdminLge.png', alt: 'Admin Dashboard' },
+            { src: 'images/StudentLge/AttendanceAdmin.png', alt: 'Attendance Management' },
+            { src: 'images/StudentLge/ExamManageAdmin.png', alt: 'Exam Management' },
+            { src: 'images/StudentLge/ManageClassAdmin.png', alt: 'Class Management' },
+            { src: 'images/StudentLge/NotifAdmin.png', alt: 'Notifications' },
+            { src: 'images/StudentLge/ProfilEdit.png', alt: 'Profile Edit' },
+            { src: 'images/StudentLge/ProfilSearching.png', alt: 'Profile Search' },
+            { src: 'images/StudentLge/Register.png', alt: 'Registration Screen' },
+            { src: 'images/StudentLge/RequestPasswordReset.png', alt: 'Password Reset' },
+            { src: 'images/StudentLge/StudentManageAdmin.png', alt: 'Student Management (Admin)' },
+            { src: 'images/StudentLge/UserProfil.png', alt: 'User Profile' }
+        ]
     }
 };
 
